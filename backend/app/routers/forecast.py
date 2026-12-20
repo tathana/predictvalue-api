@@ -1,3 +1,4 @@
+from typing import Literal
 from fastapi import APIRouter, Query, HTTPException
 import pandas as pd
 from backend.app.services.forecast_service import (
@@ -20,10 +21,7 @@ router = APIRouter(
 @router.get("/", response_model=ForecastResponse)
 def get_forecast(
     station: str = Query(..., example="CP01"),
-    resolution: str = Query(
-        "monthly",
-        enum=["monthly", "weekly"]
-    ),
+    resolution: Literal["monthly", "weekly"] = Query("monthly"),
     horizon: int = Query(
         12,
         ge=1,
