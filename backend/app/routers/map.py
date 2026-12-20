@@ -84,7 +84,7 @@ def generate_chlorophyll_map(station_code: str, year: int, layer_name: str = "ch
     ax.set_ylabel('Latitude (°N)', color='#cbd5e1', fontsize=10)
     
     # Title & Headers
-    plt.title(f'Aqua Sight Satellite Chlorophyll-a Map\nStation: {st_name} | Year: {year}', color='#f8fafc', fontsize=12, fontweight='bold', pad=12)
+    plt.title(f'Aqua Sight Illustrative Chlorophyll-a Map\nStation: {st_name} | Year: {year}', color='#f8fafc', fontsize=12, fontweight='bold', pad=12)
     
     # Colorbar Legend
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
@@ -93,7 +93,7 @@ def generate_chlorophyll_map(station_code: str, year: int, layer_name: str = "ch
     
     # Water Quality Class Indicator
     avg_chl = float(np.mean(chl_data))
-    status_text = f"Mean Chl-a: {avg_chl:.2f} µg/L | Data Source: Sentinel-2 Satellite"
+    status_text = f"Mean Chl-a: {avg_chl:.2f} µg/L | Illustrative visualization -- not live satellite data"
     fig.text(0.5, 0.02, status_text, color='#93c5fd', fontsize=9, ha='center', bbox=dict(boxstyle='round,pad=0.3', facecolor='#090d16', edgecolor='#1e3a8a'))
     
     ax.legend(loc='upper right', facecolor='#0f172a', edgecolor='#334155', labelcolor='#f1f5f9', fontsize=8)
